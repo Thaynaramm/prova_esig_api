@@ -1,0 +1,20 @@
+{
+  "name": "api-tests",
+  "version": "1.0.0",
+  "description": "Testes API DummyJSON convertidos do Postman para Cypress",
+  "main": "index.js",
+  "scripts": {
+    "api-tests": "cypress run",
+    "merge-report": "mochawesome-merge cypress/reports/*.json > cypress/reports/mocha-report.json",
+    "generate-html": "marge cypress/reports/mocha-report.json -f mochawesome -o cypress/reports",
+    "report": "npm run merge-report && npm run generate-html",
+    "api-tests-with-report": "npm run api-tests && npm run report"
+  },
+  "author": "Thay",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^13.7.3",
+    "mochawesome": "^7.1.3",
+    "mochawesome-merge": "^4.2.2"
+  }
+}
